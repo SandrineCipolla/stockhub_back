@@ -3,9 +3,10 @@ import {
   IItemHistoryRepository,
   ItemHistoryRecord,
 } from '@domain/prediction/repositories/IItemHistoryRepository';
+import { getPrismaClient } from '@infrastructure/database/prismaClient';
 
 export class PrismaItemHistoryRepository implements IItemHistoryRepository {
-  constructor(private readonly prisma: PrismaClient = new PrismaClient()) {}
+  constructor(private readonly prisma: PrismaClient = getPrismaClient()) {}
 
   async record(entry: Omit<ItemHistoryRecord, 'id' | 'changedAt'>): Promise<void> {
     await this.prisma.itemHistory.create({

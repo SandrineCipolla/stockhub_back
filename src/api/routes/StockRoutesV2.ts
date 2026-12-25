@@ -60,8 +60,8 @@ const configureStockRoutesV2 = async (prismaClient?: PrismaClient): Promise<Rout
 
   const stockVisualizationService = new StockVisualizationService(prismaRepository);
 
-  const readUserRepo = new PrismaReadUserRepository();
-  const writeUserRepo = new PrismaWriteUserRepository();
+  const readUserRepo = new PrismaReadUserRepository(prismaClient);
+  const writeUserRepo = new PrismaWriteUserRepository(prismaClient);
   const userService = new UserService(readUserRepo, writeUserRepo);
 
   const stockController = new StockControllerVisualization(stockVisualizationService, userService);

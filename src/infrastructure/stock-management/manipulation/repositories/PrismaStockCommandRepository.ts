@@ -5,6 +5,7 @@ import { StockItem } from '@domain/stock-management/common/entities/StockItem';
 import { DependencyTelemetry, rootDependency, rootException } from '@utils/cloudLogger';
 import { ErrorMessages, NotFoundError } from '@api/errors';
 import { PrismaStockWithItems } from '../types/prisma';
+import { getPrismaClient } from '@infrastructure/database/prismaClient';
 
 const DEPENDENCY_NAME = process.env.DB_DATABASE;
 const DEPENDENCY_TARGET = process.env.DB_HOST;
@@ -14,7 +15,7 @@ export class PrismaStockCommandRepository implements IStockCommandRepository {
   private prisma: PrismaClient;
 
   constructor(prismaClient?: PrismaClient) {
-    this.prisma = prismaClient ?? new PrismaClient();
+    this.prisma = prismaClient ?? getPrismaClient();
   }
 
   async save(stock: Stock, userId: number): Promise<Stock> {

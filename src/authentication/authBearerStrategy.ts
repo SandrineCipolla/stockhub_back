@@ -12,12 +12,10 @@ interface AzureB2CTokenPayload extends ITokenPayload {
   error_description?: string;
 }
 
-async function createUserService() {
-  const readUserRepository = new PrismaReadUserRepository();
-  const writeUserRepository = new PrismaWriteUserRepository();
-
-  return new UserService(readUserRepository, writeUserRepository);
-}
+const userService = new UserService(
+  new PrismaReadUserRepository(),
+  new PrismaWriteUserRepository()
+);
 
 export const authConfigbearerStrategy = new passportAzureAd.BearerStrategy(
   authConfigoptions,
@@ -45,15 +43,13 @@ export const authConfigbearerStrategy = new passportAzureAd.BearerStrategy(
     // 🔒 Vérification du token normal
     if (!Object.prototype.hasOwnProperty.call(token, 'scp')) {
       rootMain.error("Token does not have 'scp' property");
-      return done(new Error('Unauthorized'), null, 'No delegated permissions found');
+      return done(null, false, 'No delegated permissions found');
     }
     rootMain.info('Token is valid, proceeding with authentication');
 
     try {
-      const userService = await createUserService();
-
       if (!token.emails || token.emails.length === 0) {
-        return done(new Error('No email found in token'), null);
+        return done(null, false, 'No email found in token');
       }
 
       const email = token.emails[0];

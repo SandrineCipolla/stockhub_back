@@ -1,12 +1,13 @@
 import { PrismaClient } from '@prisma/client';
 import { IReadUserRepository } from '@domain/user/repositories/IReadUserRepository';
 import { rootReadUserRepository } from '@utils/logger';
+import { getPrismaClient } from '@infrastructure/database/prismaClient';
 
 export class PrismaReadUserRepository implements IReadUserRepository {
   private prisma: PrismaClient;
 
   constructor(prismaClient?: PrismaClient) {
-    this.prisma = prismaClient ?? new PrismaClient();
+    this.prisma = prismaClient ?? getPrismaClient();
   }
 
   async readUserByOID(oid: string): Promise<number | undefined> {
