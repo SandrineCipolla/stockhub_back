@@ -291,6 +291,20 @@ Ces deux avis sont tolérés par une exception documentée dans `scripts/audit-a
 
 ---
 
+## 🔴 Lot de décembre 2026 : contrôle `npm audit` en échec sur main
+
+**Date de découverte :** 2026-12-25
+**Date de résolution :** 2026-12-25
+**Sévérité :** CRITICAL et HIGH
+
+### Résolution
+
+- Mise à jour du lockfile : `@azure/identity` (et `@azure/msal-node` 7 en dessous), `axios`, `body-parser`, `cross-spawn`, `follow-redirects`, `joi`, `node-forge`, `undici`, `zod`.
+- `overrides` sur `effect` (`^3.22.6`) : `@prisma/config` 6.19.3 fixe une version vulnérable, et `npm audit fix --force` imposerait Prisma 8.
+- Retrait des exceptions GHSA-86w9-cpqp-85rv (`node-forge`) et GHSA-vfj7-8cjw-p6xm (`braces`) : GitHub a retiré ces deux avis (braces le 2026-10-23, node-forge le 2026-12-01). `scripts/audit-allowlist.json` est vide.
+
+---
+
 ## Template pour futures vulnérabilités
 
 ```markdown
