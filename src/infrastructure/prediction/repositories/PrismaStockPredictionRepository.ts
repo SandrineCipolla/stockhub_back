@@ -4,9 +4,10 @@ import {
   IPredictionRepository,
   PredictionResult,
 } from '@domain/prediction/repositories/IPredictionRepository';
+import { getPrismaClient } from '@infrastructure/database/prismaClient';
 
 export class PrismaStockPredictionRepository implements IPredictionRepository {
-  constructor(private readonly prisma: PrismaClient = new PrismaClient()) {}
+  constructor(private readonly prisma: PrismaClient = getPrismaClient()) {}
 
   async save(prediction: Omit<PredictionResult, 'generatedAt'>): Promise<PredictionResult> {
     const saved = await this.prisma.stockPrediction.create({

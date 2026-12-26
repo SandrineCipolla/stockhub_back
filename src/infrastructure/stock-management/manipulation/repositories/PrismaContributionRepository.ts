@@ -7,6 +7,7 @@ import { IContributionRepository } from '@domain/stock-management/manipulation/r
 import { ItemContribution } from '@domain/stock-management/common/entities/ItemContribution';
 import { ContributionStatus } from '@domain/stock-management/common/value-objects/ContributionStatus';
 import { rootDependency, rootException } from '@utils/cloudLogger';
+import { getPrismaClient } from '@infrastructure/database/prismaClient';
 
 const DEPENDENCY_NAME = process.env.DB_DATABASE ?? 'stockhub';
 const DEPENDENCY_TARGET = process.env.DB_HOST ?? 'localhost';
@@ -16,7 +17,7 @@ export class PrismaContributionRepository implements IContributionRepository {
   private prisma: PrismaClient;
 
   constructor(prismaClient?: PrismaClient) {
-    this.prisma = prismaClient ?? new PrismaClient();
+    this.prisma = prismaClient ?? getPrismaClient();
   }
 
   async save(contribution: ItemContribution): Promise<ItemContribution> {

@@ -25,7 +25,9 @@ export function authenticationMiddleware(
     (err: Error | null, user: AuthenticatedUser | false, info: AzureB2CTokenPayload) => {
       if (err) {
         rootSecurityAuthenticationMiddleware.error('Authentication error:', err.message);
-        return res.status(401).json({ error: err.message });
+        // Les refus d'authentification passent par `user === false` : `err` est une panne
+        // technique (base de données, etc.), qui ne doit pas être présentée comme un 401.
+        return res.status(500).json({ error: 'Internal Server Error' });
       }
       if (!user) {
         rootSecurityAuthenticationMiddleware.error(

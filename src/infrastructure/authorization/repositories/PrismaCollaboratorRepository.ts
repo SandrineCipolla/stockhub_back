@@ -4,6 +4,7 @@ import {
   ICollaboratorRepository,
 } from '@domain/authorization/collaboration/repositories/ICollaboratorRepository';
 import { DependencyTelemetry, rootDependency, rootException } from '@utils/cloudLogger';
+import { getPrismaClient } from '@infrastructure/database/prismaClient';
 
 const DEPENDENCY_NAME = process.env.DB_DATABASE ?? 'stockhub';
 const DEPENDENCY_TARGET = process.env.DB_HOST ?? 'localhost';
@@ -13,7 +14,7 @@ export class PrismaCollaboratorRepository implements ICollaboratorRepository {
   private prisma: PrismaClient;
 
   constructor(prismaClient?: PrismaClient) {
-    this.prisma = prismaClient ?? new PrismaClient();
+    this.prisma = prismaClient ?? getPrismaClient();
   }
 
   async findByStockId(stockId: number): Promise<CollaboratorData[]> {

@@ -24,7 +24,12 @@ module.exports = {
   },
   setupFilesAfterEnv: ['<rootDir>/tests/setupTests.ts'],
   setupFiles: ['dotenv/config'],
-  testMatch: ['**/tests/domain/**/*.test.ts', '**/tests/api/controllers/**/*.test.ts'],
+  testMatch: [
+    '**/tests/domain/**/*.test.ts',
+    '**/tests/api/controllers/**/*.test.ts',
+    '**/tests/authentication/**/*.test.ts',
+    '**/tests/infrastructure/**/*.test.ts',
+  ],
   testPathIgnorePatterns: [
     '/node_modules/',
     '/tests/integration/',

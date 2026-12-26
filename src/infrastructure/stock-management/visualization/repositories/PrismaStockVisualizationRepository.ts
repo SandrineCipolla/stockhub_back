@@ -7,6 +7,7 @@ import {
 
 import { Item as PrismaItem, PrismaClient, Stock as PrismaStock } from '@prisma/client';
 import { DependencyTelemetry, rootDependency, rootException } from '@utils/cloudLogger';
+import { getPrismaClient } from '@infrastructure/database/prismaClient';
 
 const DEPENDENCY_NAME = process.env.DB_DATABASE;
 const DEPENDENCY_TARGET = process.env.DB_HOST;
@@ -16,7 +17,7 @@ export class PrismaStockVisualizationRepository implements IStockVisualizationRe
   private prisma: PrismaClient;
 
   constructor(prismaClient?: PrismaClient) {
-    this.prisma = prismaClient ?? new PrismaClient();
+    this.prisma = prismaClient ?? getPrismaClient();
   }
 
   async getAllStocks(userId: number): Promise<StockWithRole[]> {

@@ -10,6 +10,7 @@ import {
   sendErrorResponse,
 } from './constants/permissions';
 import { rootSecurity } from '@utils/logger';
+import { getPrismaClient } from '@infrastructure/database/prismaClient';
 
 export interface AuthorizedRequest extends express.Request {
   userID?: string;
@@ -28,7 +29,7 @@ export function authorizeStockAccess(
   requiredPermission: RequiredPermission = PERMISSIONS.READ,
   prismaClient?: PrismaClient
 ) {
-  const prisma = prismaClient ?? new PrismaClient();
+  const prisma = prismaClient ?? getPrismaClient();
   const repository = new AuthorizationRepository(prisma);
 
   return async (req: AuthorizedRequest, res: express.Response, next: express.NextFunction) => {
