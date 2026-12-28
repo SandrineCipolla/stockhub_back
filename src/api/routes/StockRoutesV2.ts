@@ -28,6 +28,7 @@ import {
   authorizeStockRead,
   authorizeStockWrite,
   authorizeStockContribute,
+  authorizeStockDelete,
   AuthorizedRequest,
 } from '@authorization/authorizeMiddleware';
 import { PrismaCollaboratorRepository } from '@infrastructure/authorization/repositories/PrismaCollaboratorRepository';
@@ -214,7 +215,7 @@ const configureStockRoutesV2 = async (prismaClient?: PrismaClient): Promise<Rout
 
   logger.info('Routes for DELETE /stocks/:stockId/items/:itemId configured (with authorization)');
 
-  router.delete('/stocks/:stockId', authorizeStockWrite, async (req, res: express.Response) => {
+  router.delete('/stocks/:stockId', authorizeStockDelete, async (req, res: express.Response) => {
     await manipulationController.deleteStock(req as DeleteStockRequest, res);
   });
 

@@ -227,4 +227,15 @@ describe('StockRole', () => {
       expect(viewer.equals(contributor)).toBe(false);
     });
   });
+
+  describe('delete permission', () => {
+    it.each([
+      ['OWNER', true],
+      ['EDITOR', false],
+      ['VIEWER', false],
+      ['VIEWER_CONTRIBUTOR', false],
+    ])('should tell whether %s can delete a stock', (value, expected) => {
+      expect(new StockRole(value as string).hasRequiredPermission('delete')).toBe(expected);
+    });
+  });
 });
