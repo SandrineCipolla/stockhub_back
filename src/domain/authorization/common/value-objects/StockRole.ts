@@ -49,12 +49,16 @@ export class StockRole {
     );
   }
 
+  public canDelete(): boolean {
+    return this.isOwner();
+  }
+
   /**
    * Check if the role has the required permission
-   * @param permission - Required permission (read, write, contribute)
+   * @param permission - Required permission (read, write, contribute, delete)
    * @returns true if the role has the required permission
    */
-  public hasRequiredPermission(permission: 'read' | 'write' | 'contribute'): boolean {
+  public hasRequiredPermission(permission: 'read' | 'write' | 'contribute' | 'delete'): boolean {
     switch (permission) {
       case 'read':
         return this.canRead();
@@ -62,6 +66,8 @@ export class StockRole {
         return this.canWrite();
       case 'contribute':
         return this.canContribute();
+      case 'delete':
+        return this.canDelete();
       default:
         return false;
     }

@@ -5,6 +5,7 @@ export const PERMISSIONS = {
   READ: 'read' as const,
   WRITE: 'write' as const,
   CONTRIBUTE: 'contribute' as const,
+  DELETE: 'delete' as const,
 } as const;
 
 /**

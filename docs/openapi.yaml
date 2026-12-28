@@ -217,7 +217,7 @@ paths:
 
     delete:
       summary: Supprimer un stock
-      description: Supprime un stock et tous ses items (cascade delete)
+      description: Supprime un stock et tous ses items (cascade delete). Réservé au propriétaire du stock.
       tags:
         - Stock Manipulation (WRITE)
       security:
